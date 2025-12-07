@@ -1,0 +1,25 @@
+# Compiled executables
+dll_simulation
+image_gallery
+
+# Object files
+*.o
+
+# Editor backup files
+*~
+*.swp
+*.swo
+.*.swp
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build directories
+build/
+bin/

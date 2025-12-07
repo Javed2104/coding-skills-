@@ -1,0 +1,67 @@
+# Image Gallery Makefile
+
+CXX = g++
+CXXFLAGS = -std=c++11 -Wall -Wextra -pedantic -Iinclude
+
+# Directories
+SRC_DIR = src
+INCLUDE_DIR = include
+BUILD_DIR = build
+
+# Target for image gallery
+GALLERY_TARGET = image_gallery
+GALLERY_SOURCES = $(SRC_DIR)/gallery_main.cpp $(SRC_DIR)/ImageGallery.cpp
+GALLERY_OBJECTS = $(BUILD_DIR)/gallery_main.o $(BUILD_DIR)/ImageGallery.o
+GALLERY_HEADERS = $(INCLUDE_DIR)/ImageGallery.h
+
+# Default target - build image gallery
+all: $(BUILD_DIR) $(GALLERY_TARGET)
+
+# Create build directory
+$(BUILD_DIR):
+	@mkdir -p $(BUILD_DIR)
+
+# Link gallery executable
+$(GALLERY_TARGET): $(GALLERY_OBJECTS)
+	@echo "Linking Image Gallery..."
+	$(CXX) $(CXXFLAGS) -o $(GALLERY_TARGET) $(GALLERY_OBJECTS)
+	@echo "✓ Build successful! Run with: ./$(GALLERY_TARGET)"
+
+# Compile gallery object files
+$(BUILD_DIR)/gallery_main.o: $(SRC_DIR)/gallery_main.cpp $(GALLERY_HEADERS)
+	@echo "Compiling gallery_main.cpp..."
+	$(CXX) $(CXXFLAGS) -c $(SRC_DIR)/gallery_main.cpp -o $(BUILD_DIR)/gallery_main.o
+
+$(BUILD_DIR)/ImageGallery.o: $(SRC_DIR)/ImageGallery.cpp $(GALLERY_HEADERS)
+	@echo "Compiling ImageGallery.cpp..."
+	$(CXX) $(CXXFLAGS) -c $(SRC_DIR)/ImageGallery.cpp -o $(BUILD_DIR)/ImageGallery.o
+
+# Clean build files
+clean:
+	@echo "Cleaning build files..."
+	rm -rf $(BUILD_DIR) $(GALLERY_TARGET)
+	@echo "Clean complete!"
+clean:
+	@echo "Cleaning build files..."
+	rm -f $(GALLERY_OBJECTS) $(GALLERY_TARGET) gallery_main.o ImageGallery.o
+	@echo "Clean complete!"
+# Help
+help:
+	@echo "Image Gallery Simulation - Makefile Commands"
+	@echo "============================================="
+	@echo "make        - Build the image gallery"
+	@echo "make run    - Build and run the gallery"
+	@echo "make clean  - Remove build files"
+	@echo "make rebuild- Clean and rebuild"
+	@echo "make help   - Display this help message"
+	@echo ""
+	@echo "Project Structure:"
+	@echo "  src/      - Source files (.cpp)"
+	@echo "  include/  - Header files (.h)"
+	@echo "  build/    - Build artifacts (auto-generated)"
+
+.PHONY: all run clean rebuild help files"
+	@echo "make rebuild- Clean and rebuild"
+	@echo "make help   - Display this help message"
+
+.PHONY: all run clean rebuild help
